@@ -9,3 +9,9 @@ dist/
 coverage/
 *.log
 agent-tools/
+
+# Never vendor Pi into this repo (final submit = plugin + surrounding files only)
+vendor/
+pi-coding-agent/
+**/pi-coding-agent/src/
+**/@earendil-works/pi-*/

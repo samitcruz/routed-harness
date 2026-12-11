@@ -1,0 +1,8 @@
+﻿{
+    "ts":  "2026-12-11T21:09:00.1151308Z",
+    "task":  "copperline/harbor-marker-smoke",
+    "h2Ok":  true,
+    "evidence":  "jobs/2026-12-12__00-06-19/.../agent/pi.txt contains routed-harness.boot + copperline/auto",
+    "stagedPackage":  "experiments/phase2/output/staged-routed-harness",
+    "injection":  "RoutedPi uploads to /tmp/harbor-pi-agent/extensions + --extension"
+}

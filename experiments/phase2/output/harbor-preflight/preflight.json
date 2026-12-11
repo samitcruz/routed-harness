@@ -1,0 +1,11 @@
+﻿{
+    "ts":  "2026-12-11T20:57:21.9449838Z",
+    "dockerOk":  true,
+    "harborVersion":  "0.28.0",
+    "schemaHasExtensions":  false,
+    "piVersionPin":  "1.8.0",
+    "harborPin":  "0.28.0",
+    "errors":  [
+
+               ]
+}

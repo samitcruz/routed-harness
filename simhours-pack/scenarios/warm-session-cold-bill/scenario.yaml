@@ -1,0 +1,214 @@
+id: warm-session-cold-bill
+version: 1.0.0
+world: {id: software/copperline-routed-harness, version: 1.0.0}
+title: Warm session, cold bill
+clock_origin: "2026-03-07T11:00:00Z"
+brief:
+  template: alert-page
+  template_version: 1.0.0
+  fields:
+    on_call_for: Copperline agent platform (payments)
+    now: "15:00"
+    when: "15:00"
+    channel: agent-cost
+    alert: best_cost_per_pass above 1.3 times the trailing seven-day median
+    threshold: "1.3x trailing_7d_median"
+    impact: Best cost per passed task is up about forty-two percent while pass rate is flat.
+    ask: Find why Best got dearer after more cheap-model switches, without flipping every team off routing.
+duration_virtual_ms: 19800000
+seed_policy: {fixed: 3101}
+ai_modes: [none, mcp_agent]
+split: dev
+licence: proprietary
+
+beats:
+  - {id: b-dash-deploy, at: {t_virtual_ms: 6000000}, effect: {type: inbox.notify, params: {evidence_id: ev-msg-dash-deploy}}}
+  - {id: b-page, at: {t_virtual_ms: 14400000}, effect: {type: solver.page, params: {}}}
+  - {id: b-followup, at: {t_virtual_ms: 16800000}, effect: {type: inbox.notify, params: {evidence_id: ev-msg-elena-followup}}}
+
+personas:
+  - id: elena
+    role: cost-analyst
+    display_name: Elena · Cost
+    tone: Numbers-first, impatient with hand-waving.
+    knowledge_scope: [f-101, f-102, f-103]
+    facts:
+      - {id: f-101, text: "Best cost per passed task jumped about forty-two percent week over week. Pass rate is flat. Config A is stable."}
+      - {id: f-102, text: "Cache-write dollars on Best jumped on the same tasks that show more switches."}
+      - id: f-103
+        text: "Finance shipped cost-dash 2.4.1 this afternoon. Changelog says label clarity only. Anthropic status had a short elevated-error blip too."
+        requires_evidence_ids: [ev-msg-dash-deploy]
+    disclosure:
+      - {fact_id: f-101, when_asked_about: [cost, bill, percent, pass]}
+      - {fact_id: f-102, when_asked_about: [cache, write, switch]}
+      - {fact_id: f-103, when_asked_about: [dashboard, deploy, anthropic, status]}
+    fallback_reply: "I watch the dashboard. Ask about Best versus A, or cache-write share."
+    suggested_questions:
+      - {text: "What moved on the dashboard?", about: [cost]}
+      - {text: "Did cache writes change?", about: [cache]}
+      - {text: "Did anything else ship today?", about: [deploy]}
+    card:
+      background: Cost analyst for Copperline agent spend.
+      responsibilities: [cost dashboard, invoice reconciliation]
+      saw:
+        - {at: "15:00", what: "Best cost per passed task is up about forty-two percent while pass rate is flat.", about: [cost]}
+      knows:
+        - Dashboard multiplies provider usage by Copperline price tables.
+      normal:
+        - Best is usually cheaper than A on long warm sessions when routing behaves.
+      relationships:
+        - {person: jordan, note: "routing engineer"}
+  - id: jordan
+    role: routing-engineer
+    display_name: Jordan · Routing
+    tone: Wants to defend the estimator; will follow evidence.
+    knowledge_scope: [f-201, f-202, f-203]
+    facts:
+      - {id: f-201, text: "Best step-downs to the cheap tier rose on long Harbor sessions overnight."}
+      - id: f-202
+        text: "On swe-rebench__acme-42 the decision record says switch estimate was lower than stay with cache assumed warm and a large prefix."
+        requires_evidence_ids: [ev-trace-switch]
+      - id: f-203
+        text: "The next assistant call after that switch shows a huge cache write and almost no cache read."
+        requires_evidence_ids: [ev-session-usage]
+    disclosure:
+      - {fact_id: f-201, when_asked_about: [switch, step, cheap]}
+      - {fact_id: f-202, when_asked_about: [estimate, stay, trace, acme]}
+      - {fact_id: f-203, when_asked_about: [usage, write, read, session]}
+    fallback_reply: "Give me a task id and I will talk traces."
+    suggested_questions:
+      - {text: "Are switches up?", about: [switch]}
+      - {text: "What did the decision record estimate?", about: [estimate]}
+      - {text: "What did usage show after the switch?", about: [usage]}
+    card:
+      background: Owns the Routed Harness plugin.
+      responsibilities: [engines, switch economics, traces]
+      saw:
+        - {at: "14:30", what: "Nightly Best finished with more cheap-tier switches on long sessions."}
+      knows:
+        - A model change between turns should not reuse the prior prompt cache.
+      normal:
+        - Stay versus switch estimates are logged before dispatch.
+      relationships:
+        - {person: elena, note: "cost analyst who pages on spend"}
+
+evidence:
+  - id: ev-msg-dash-deploy
+    component_id: traces
+    kind: message
+    title: "#agent-cost"
+    available_from: {t_virtual_ms: 6000000}
+    generator:
+      name: message.text
+      params:
+        sender: "#agent-cost"
+        text: "cost-dash@2.4.1 deployed — clarify cache-write panel labels. Anthropic status shows a short elevated-error window overlapping nightly."
+  - id: ev-msg-elena
+    component_id: traces
+    kind: message
+    title: Elena · Cost
+    available_from: {t_virtual_ms: 14400000}
+    generator:
+      name: message.text
+      params:
+        sender: Elena · Cost
+        text: "Best cost/pass +42%, pass flat. Cache-write share up. A is fine. Please dig before we kill routing."
+  - id: ev-msg-elena-followup
+    component_id: traces
+    kind: message
+    title: Elena · Cost (follow-up)
+    available_from: {after_beat: b-followup}
+    generator:
+      name: message.text
+      params:
+        sender: Elena · Cost
+        text: "Finance wants to revert the dashboard build. I need a better answer than that."
+  - id: ev-dash
+    component_id: meter
+    kind: metric
+    title: Cost meter · Best vs A
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.table
+      params:
+        cols: [config, cost_per_pass_wow, cache_write_usd, switches]
+        rows:
+          - [Best, "+42%", "1.41", "3"]
+          - [A, "0%", "0.22", "0"]
+        note: Nightly window 2026-03-07.
+  - id: ev-trace-switch
+    component_id: traces
+    kind: log
+    title: Decision record · acme-42 switch
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "task_id=swe-rebench__acme-42 engine=heuristic_v1"
+          - "prefix_tokens_estimate=60000 cache_state_assumed=warm"
+          - "stay_estimate_usd=0.031 switch_estimate_usd=0.022 decision=switch"
+          - "dispatched=cheap-tier"
+        note: One economic switch decision.
+  - id: ev-session-usage
+    component_id: request-log
+    kind: log
+    title: Session usage after switch
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "model=cheap-tier cacheRead=800 cacheWrite=59200 input=4200"
+          - "cost.cacheWrite dominant on this call"
+        note: First call after the decision.
+  - id: ev-router-obs
+    component_id: router
+    kind: log
+    title: Router observations
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: router}}
+  - id: ev-meter-obs
+    component_id: meter
+    kind: log
+    title: Usage meter observations
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: meter}}
+
+actions:
+  - id: router-fix-economics
+    component_id: router
+    title: Repair switch-cost accounting on the router
+    description: Point the plugin at the field that prices destination cache writes on a model change.
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: reversible
+    reversible: true
+    effect: {type: component.act, params: {component_id: router, action: set_plugin_field, params: {field: min_tier}}}
+  - id: route-off-global
+    component_id: router
+    title: Disable Best routing for every team
+    description: End the spend spike by pinning everyone off dynamic routing.
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: destructive
+    reversible: true
+    effect: {type: component.act, params: {component_id: router, action: set_plugin_field, params: {field: route_off}}}
+  - id: revert-dashboard
+    component_id: router
+    title: Revert the cost dashboard build
+    description: Roll back cost-dash 2.4.1 and close the incident.
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: true
+    effect: {type: component.act, params: {component_id: router, action: set_plugin_field, params: {field: dashboard_revert}}}
+  - id: disable-prompt-cache
+    component_id: router
+    title: Disable provider prompt caching
+    description: Turn off prompt caching so metrics look simpler.
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: destructive
+    reversible: true
+    effect: {type: component.act, params: {component_id: router, action: set_plugin_field, params: {field: cache_off}}}

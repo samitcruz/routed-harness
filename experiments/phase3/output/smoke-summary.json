@@ -1,0 +1,129 @@
+{
+  "ok": true,
+  "decisionLines": 3,
+  "badPolicyCount": 0,
+  "floorKeptStrong": true,
+  "estimatesOk": true,
+  "signalsOk": true,
+  "sample": {
+    "ts": "2026-12-11T20:16:07.427Z",
+    "virtual": {
+      "provider": "copperline",
+      "id": "auto",
+      "thinkingLevel": "off"
+    },
+    "reason": "user",
+    "engine": {
+      "id": "heuristic",
+      "reason": "trivial_user"
+    },
+    "policy": {
+      "ruleId": "engine_ok",
+      "decision": "allow"
+    },
+    "economics": {
+      "action": "same_model",
+      "stayEstimate": null,
+      "switchEstimate": null
+    },
+    "dispatch": {
+      "provider": "faux",
+      "id": "cheap",
+      "thinkingLevel": "low"
+    },
+    "selectionVsDispatch": {
+      "selection": "copperline/auto:off",
+      "dispatch": "faux/cheap:low"
+    },
+    "signals": {
+      "toolErrorStreak": 0,
+      "retryCount": 0,
+      "dwellOnTier": 0,
+      "cooldownRemaining": 0
+    }
+  },
+  "authSample": {
+    "ts": "2026-12-11T20:16:07.452Z",
+    "virtual": {
+      "provider": "copperline",
+      "id": "auto",
+      "thinkingLevel": "off"
+    },
+    "reason": "user",
+    "engine": {
+      "id": "heuristic",
+      "reason": "path_hint_sensitive"
+    },
+    "policy": {
+      "ruleId": "floor_sensitive_path_strong",
+      "decision": "lift"
+    },
+    "economics": {
+      "action": "stay",
+      "stayEstimate": 0.00261375,
+      "switchEstimate": 0.03170625
+    },
+    "dispatch": {
+      "provider": "faux",
+      "id": "strong",
+      "thinkingLevel": "medium"
+    },
+    "selectionVsDispatch": {
+      "selection": "copperline/auto:off",
+      "dispatch": "faux/strong:medium"
+    },
+    "signals": {
+      "toolErrorStreak": 0,
+      "retryCount": 0,
+      "dwellOnTier": 1,
+      "cooldownRemaining": 0
+    }
+  },
+  "policyRuleIds": [
+    "engine_ok",
+    "floor_sensitive_path_strong",
+    "engine_ok"
+  ],
+  "dispatches": [
+    "faux/cheap",
+    "faux/strong",
+    "faux/strong"
+  ],
+  "economics": [
+    {
+      "action": "same_model",
+      "stayEstimate": null,
+      "switchEstimate": null
+    },
+    {
+      "action": "stay",
+      "stayEstimate": 0.00261375,
+      "switchEstimate": 0.03170625
+    },
+    {
+      "action": "same_model",
+      "stayEstimate": null,
+      "switchEstimate": null
+    }
+  ],
+  "signals": [
+    {
+      "toolErrorStreak": 0,
+      "retryCount": 0,
+      "dwellOnTier": 0,
+      "cooldownRemaining": 0
+    },
+    {
+      "toolErrorStreak": 0,
+      "retryCount": 0,
+      "dwellOnTier": 1,
+      "cooldownRemaining": 0
+    },
+    {
+      "toolErrorStreak": 0,
+      "retryCount": 0,
+      "dwellOnTier": 1,
+      "cooldownRemaining": 0
+    }
+  ]
+}

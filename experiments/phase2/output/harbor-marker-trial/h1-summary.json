@@ -1,0 +1,16 @@
+{
+    "ts":  "2026-12-11T21:05:46.7356147Z",
+    "task":  "copperline/harbor-marker-smoke",
+    "harborExit":  0,
+    "markerJsonFiles":  [
+
+                        ],
+    "sessionMarkerFiles":  [
+                               "C:\\Users\\samue\\Desktop\\10\\Week 1\\Technical Challenge - PI\\experiments\\phase2\\output\\harbor-marker-trial\\jobs\\2026-12-11__23-57-51\\harbor-marker-smoke__y8Sfk3A\\agent\\pi\\sessions\\2026-12-11T21-03-10-162Z_01a266ea-bf51-70f0-ba58-98b9d21b21cf.jsonl",
+                               "C:\\Users\\samue\\Desktop\\10\\Week 1\\Technical Challenge - PI\\experiments\\phase2\\output\\harbor-marker-trial\\jobs\\2026-12-11__23-57-51\\harbor-marker-smoke__y8Sfk3A\\agent\\pi.txt",
+                               "C:\\Users\\samue\\Desktop\\10\\Week 1\\Technical Challenge - PI\\experiments\\phase2\\output\\harbor-marker-trial\\jobs\\2026-12-11__23-57-51\\harbor-marker-smoke__y8Sfk3A\\artifacts\\logs\\agent\\pi\\sessions\\2026-12-11T21-03-10-162Z_01a266ea-bf51-70f0-ba58-98b9d21b21cf.jsonl",
+                               "C:\\Users\\samue\\Desktop\\10\\Week 1\\Technical Challenge - PI\\experiments\\phase2\\output\\harbor-marker-trial\\jobs\\2026-12-11__23-57-51\\harbor-marker-smoke__y8Sfk3A\\artifacts\\logs\\agent\\pi.txt"
+                           ],
+    "h1Ok":  true,
+    "note":  "Evidence from Harbor trial 2026-12-11__23-57-51; Pi session customType routed-harness.phase2.marker"
+}

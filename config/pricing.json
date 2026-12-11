@@ -1,0 +1,53 @@
+{
+  "defaultExpectedOutputTokens": 2000,
+  "models": {
+    "anthropic/claude-sonnet-5-5": {
+      "input": 2,
+      "output": 10,
+      "cacheRead": 0.1,
+      "cacheWrite5m": 2.5,
+      "cacheWrite1h": 4,
+      "cacheTtlSec": 300,
+      "minCacheableTokens": 1024
+    },
+    "anthropic/claude-haiku-4-5": {
+      "input": 1,
+      "output": 5,
+      "cacheRead": 0.1,
+      "cacheWrite5m": 1.25,
+      "cacheWrite1h": 2,
+      "cacheTtlSec": 300,
+      "minCacheableTokens": 1024
+    },
+    "openai/gpt-6.2-sol": {
+      "input": 2,
+      "output": 10,
+      "cacheRead": 0.1,
+      "cacheWrite5m": 2.5,
+      "cacheWrite1h": 5,
+      "cacheTtlSec": 1800,
+      "minCacheableTokens": 1024
+    },
+    "faux/strong": {
+      "input": 3,
+      "output": 15,
+      "cacheRead": 0.3,
+      "cacheWrite5m": 3.75,
+      "cacheWrite1h": 6,
+      "cacheTtlSec": 300,
+      "minCacheableTokens": 1024,
+      "aliasOf": "anthropic/claude-sonnet-5-5"
+    },
+    "faux/cheap": {
+      "input": 0.25,
+      "output": 1.25,
+      "cacheRead": 0.025,
+      "cacheWrite5m": 0.3125,
+      "cacheWrite1h": 0.5,
+      "cacheTtlSec": 300,
+      "minCacheableTokens": 1024,
+      "aliasOf": "anthropic/claude-haiku-4-5"
+    }
+  },
+  "notes": "Documented catalog rates (Phase 2). Live billed quotes remain C1. faux/* mirrors smoke provider costs."
+}

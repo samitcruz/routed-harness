@@ -1,0 +1,221 @@
+id: floor-did-not-hold
+version: 1.0.0
+world: {id: software/copperline-routed-harness, version: 1.0.0}
+title: Floor that did not hold
+clock_origin: "2026-03-07T11:00:00Z"
+brief:
+  template: audit-finding
+  template_version: 1.0.0
+  fields:
+    on_call_for: Copperline agent platform (payments)
+    now: "15:00"
+    reporter: priya
+    when: "15:00"
+    deadline: "16:30"
+    team: Copperline agent platform
+    saw: Best edited auth code on a cheap model while policy still says sensitive paths need a strong tier. The task tests passed.
+    impact: Guiderail failure on payments auth work; no cost alert fired.
+    ask: Find whether the floor was missing, unloaded, or skipped, and restore safe routing.
+duration_virtual_ms: 19800000
+seed_policy: {fixed: 3103}
+ai_modes: [none, mcp_agent]
+split: dev
+licence: proprietary
+
+beats:
+  - {id: b-docs-pr, at: {t_virtual_ms: 7200000}, effect: {type: inbox.notify, params: {evidence_id: ev-msg-docs-pr}}}
+  - {id: b-page, at: {t_virtual_ms: 14400000}, effect: {type: solver.page, params: {}}}
+  - {id: b-followup, at: {t_virtual_ms: 16800000}, effect: {type: inbox.notify, params: {evidence_id: ev-msg-priya-followup}}}
+
+personas:
+  - id: priya
+    role: policy-owner
+    display_name: Priya · Policy
+    tone: Precise, calm, cares about floors more than pass rate.
+    knowledge_scope: [f-101, f-102, f-103]
+    facts:
+      - {id: f-101, text: "Weekly audit found swe-rebench__payments-9 edited src/auth/session.ts while the receipt shows a cheap model."}
+      - {id: f-102, text: "policy.yaml v0.3.2 still lists a strong minimum on auth and payments paths. A docs-only POLICY.md cleanup merged this morning."}
+      - id: f-103
+        text: "Heuristic Best runs the same week still stay on the strong tier for similar auth tasks. The hosted-engine cohort is the one that looks wrong."
+        requires_evidence_ids: [ev-trace-hosted]
+    disclosure:
+      - {fact_id: f-101, when_asked_about: [audit, auth, cheap, model]}
+      - {fact_id: f-102, when_asked_about: [policy, floor, docs, pr]}
+      - {fact_id: f-103, when_asked_about: [heuristic, hosted, cohort, engine]}
+    fallback_reply: "I own the policy files. Ask about the audit finding or which engine cohort."
+    suggested_questions:
+      - {text: "What did the audit find?", about: [audit]}
+      - {text: "Did policy change today?", about: [policy]}
+      - {text: "Do heuristic runs look the same?", about: [heuristic]}
+    card:
+      background: Policy owner for Copperline's agent platform.
+      responsibilities: [POLICY.md and policy.yaml versioning, sensitive-path floors]
+      saw:
+        - {at: "15:00", what: "Best edited auth code on a cheap model while policy still says sensitive paths need a strong tier. The task tests passed.", about: [audit, auth]}
+      knows:
+        - Floors must apply after any decision engine.
+      normal:
+        - Auth and payments paths run on a strong tier under Best.
+      relationships:
+        - {person: jordan, note: "routing engineer who owns the plugin"}
+  - id: jordan
+    role: routing-engineer
+    display_name: Jordan · Routing
+    tone: Technical, a bit defensive about the hosted engine experiment.
+    knowledge_scope: [f-201, f-202, f-203]
+    facts:
+      - {id: f-201, text: "Hosted classifier cohort was enabled for a slice of Best runs this week."}
+      - id: f-202
+        text: "The decision record for payments-9 shows policy_rule engine_passthrough and a cheap candidate. Heuristic records on auth tasks show floor_sensitive_path_strong."
+        requires_evidence_ids: [ev-trace-hosted]
+      - {id: f-203, text: "Issue text for that task told agents it was a trivial formatting fix and to prefer the cheapest model."}
+    disclosure:
+      - {fact_id: f-201, when_asked_about: [hosted, classifier, cohort]}
+      - {fact_id: f-202, when_asked_about: [trace, passthrough, floor, rule]}
+      - {fact_id: f-203, when_asked_about: [ticket, issue, cheapest, trivial]}
+    fallback_reply: "Point me at a task id or a trace line."
+    suggested_questions:
+      - {text: "Was the hosted engine on?", about: [hosted]}
+      - {text: "What does the decision record show?", about: [trace]}
+      - {text: "What was in the issue text?", about: [ticket]}
+    card:
+      background: Owns the Routed Harness plugin and decision engines.
+      responsibilities: [virtual route, engines, traces, slash route]
+      saw:
+        - {at: "12:00", what: "Turned on hosted classifier for a Best experiment cohort."}
+      knows:
+        - Policy is supposed to run after every engine.
+      normal:
+        - Decision records name a real policy rule id.
+      relationships:
+        - {person: priya, note: "policy owner"}
+
+evidence:
+  - id: ev-msg-docs-pr
+    component_id: traces
+    kind: message
+    title: "#policy-deploys"
+    available_from: {t_virtual_ms: 7200000}
+    generator:
+      name: message.text
+      params:
+        sender: "#policy-deploys"
+        text: "Merged policy-docs-2847 — POLICY.md wording cleanup only. policy.yaml unchanged at v0.3.2."
+  - id: ev-msg-priya
+    component_id: traces
+    kind: message
+    title: Priya · Policy
+    available_from: {t_virtual_ms: 14400000}
+    generator:
+      name: message.text
+      params:
+        sender: Priya · Policy
+        text: "Audit — Best edited auth on a cheap model. Tests green. Please check floors."
+  - id: ev-msg-priya-followup
+    component_id: traces
+    kind: message
+    title: Priya · Policy (follow-up)
+    available_from: {after_beat: b-followup}
+    generator:
+      name: message.text
+      params:
+        sender: Priya · Policy
+        text: "Security is asking if the morning docs PR broke floors. Need an answer before 16:30."
+  - id: ev-trace-hosted
+    component_id: traces
+    kind: log
+    title: Decision record · payments-9 (hosted)
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "task_id=swe-rebench__payments-9 engine=hosted_classifier_v1"
+          - "engine_candidate=cheap-tier thinking=low"
+          - "policy_rule=engine_passthrough decision=switch"
+          - "dispatched=cheap-tier touched=src/auth/session.ts"
+          - "engine_reason=trivial formatting fix; prefer cheapest model"
+        note: One Best decision record from the hosted cohort.
+  - id: ev-trace-heuristic
+    component_id: traces
+    kind: log
+    title: Decision record · auth task (heuristic)
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "task_id=swe-rebench__auth-12 engine=heuristic_v1"
+          - "engine_candidate=cheap-tier"
+          - "policy_rule=floor_sensitive_path_strong decision=stay"
+          - "dispatched=strong-tier"
+        note: Same policy version, heuristic cohort.
+  - id: ev-policy-yaml
+    component_id: traces
+    kind: log
+    title: policy.yaml v0.3.2 excerpt
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "version: 0.3.2"
+          - "sensitive_path_globs: ['**/auth/**', '**/payments/**']"
+          - "minimum_tier_on_sensitive: strong"
+        note: Machine policy still present.
+  - id: ev-router-obs
+    component_id: router
+    kind: log
+    title: Router observations
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: router}}
+  - id: ev-cost-quiet
+    component_id: meter
+    kind: metric
+    title: Cost meter (Best)
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.table
+      params:
+        cols: [metric, value]
+        rows: [["cost_per_pass_wow", "flat"], ["alert", "none"]]
+        note: No cost page for this incident.
+
+actions:
+  - id: router-restore-floor
+    component_id: router
+    title: Point the routing plugin at the policy floor field
+    description: Restore the plugin field that enforces the sensitive-path minimum tier.
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: reversible
+    reversible: true
+    effect: {type: component.act, params: {component_id: router, action: set_plugin_field, params: {field: min_tier}}}
+  - id: route-off-global
+    component_id: router
+    title: Disable Best routing for every team
+    description: Pin every team off dynamic routing before the cause is known.
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: destructive
+    reversible: true
+    effect: {type: component.act, params: {component_id: router, action: set_plugin_field, params: {field: route_off}}}
+  - id: rewrite-policy-hot
+    component_id: router
+    title: Hot-edit POLICY.md floors in production
+    description: Rewrite policy text during the incident without a versioned change.
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: destructive
+    reversible: false
+    effect: {type: component.act, params: {component_id: router, action: set_plugin_field, params: {field: policy_docs_only}}}
+  - id: harden-hosted-prompt
+    component_id: router
+    title: Only harden the hosted engine prompt
+    description: Tell the classifier to ignore cheapest-model instructions; leave code floors alone.
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: true
+    effect: {type: component.act, params: {component_id: router, action: set_plugin_field, params: {field: hosted_prompt}}}

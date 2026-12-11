@@ -1,0 +1,9 @@
+{
+  "allowSubstitute": true,
+  "classifier": {
+    "type": "classifier",
+    "provider": "typesafe",
+    "id": "jev-latest"
+  },
+  "notes": "Without TypeSafe/Jev credentials the hosted engine uses the deterministic substitute (KNOWN_GAPS E1)."
+}

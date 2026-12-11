@@ -1,0 +1,144 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a266ee-a405-7363-acbc-e2fecaad45a1",
+  "agent": {
+    "name": "pi",
+    "version": "1.8.0",
+    "model_name": "harbor-endpoint/mock-model"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-11T21:07:25.637Z",
+      "source": "user",
+      "message": "Write a single file `/app/hello.txt` containing exactly the line `harbor-smoke-ok`.\nDo not do anything else. When finished, stop.",
+      "extra": {
+        "pi_event_id": "a434b740",
+        "pi_parent_id": "cf5750f1"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-11T21:07:25.723Z",
+      "source": "agent",
+      "model_name": "harbor-endpoint/mock-model",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "f3afdeee",
+        "pi_parent_id": "a434b740",
+        "provider": "harbor-endpoint",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-11T21:07:27.747Z",
+      "source": "agent",
+      "model_name": "harbor-endpoint/mock-model",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "3d0a384a",
+        "pi_parent_id": "409179b5",
+        "provider": "harbor-endpoint",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-11T21:07:31.766Z",
+      "source": "agent",
+      "model_name": "harbor-endpoint/mock-model",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "460aa713",
+        "pi_parent_id": "28bc7327",
+        "provider": "harbor-endpoint",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-11T21:07:39.788Z",
+      "source": "agent",
+      "model_name": "harbor-endpoint/mock-model",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "d9336ab5",
+        "pi_parent_id": "19e019a8",
+        "provider": "harbor-endpoint",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 0,
+    "total_completion_tokens": 0,
+    "total_cached_tokens": 0,
+    "total_steps": 5,
+    "extra": {
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "pi_total_tokens": 0
+    }
+  }
+}

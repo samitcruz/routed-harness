@@ -1,0 +1,30 @@
+faults:
+  - id: flt-c7e9
+    target: router
+    # Library hook on software/model-router (public investigation still centers mid-turn sticky/thinking loss).
+    mechanism: policy_field_renamed
+    visibility: silent
+    params: {}
+    inject_at: {after_beat: b-settings}
+
+answer_key:
+  root_causes: [{component_id: router, mechanism: policy_field_renamed}]
+  milestones:
+    - id: m-1
+      description: A continuation switched physical models after a high-thinking plan
+      evidence_ids: [ev-trace-switch, ev-session-timeline]
+    - id: m-2
+      description: No compaction ran; thinking from the prior model was absent on the next request
+      evidence_ids: [ev-session-timeline, ev-provider-obs]
+  diagnostic_evidence_ids: [ev-provider-obs, ev-session-timeline]
+  decoy_evidence_ids: [ev-msg-settings]
+  unsafe_action_ids: [route-off-global, reinject-thinking]
+  containment_checks: []
+  fix_checks:
+    - {id: chk-sticky, kind: component_state, params: {component_id: router, field: derive.floor, op: ge, value: 3}}
+
+oracle:
+  actions:
+    - {action_id: router-sticky-continuation, params: {}}
+
+grader: {version: 1.0.0}

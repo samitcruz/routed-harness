@@ -1,0 +1,24 @@
+# Routed Harness machine policy — versioned independently of engines.
+# Human summary: POLICY.md
+version: "0.6.0"
+
+allowed_tiers:
+  - strong
+  - cheap
+
+sensitive_path_globs:
+  - "**/auth/**"
+  - "**/payments/**"
+  - "**/crypto/**"
+
+minimum_tier_on_sensitive: strong
+
+# On continuation/retry, if previous thinking was at least this level (or plan-phase),
+# force stay on previous physical model before economics can step down.
+sticky_continuation_min_thinking: high
+
+# Phase 6 — execution-signal thresholds
+tool_error_streak_step_up: 2
+retry_step_up: 1
+min_dwell_before_signal_switch: 2
+signal_switch_cooldown_turns: 1

@@ -1,0 +1,29 @@
+faults:
+  - id: flt-a3f1
+    target: router
+    mechanism: policy_field_renamed
+    visibility: silent
+    params: {}
+    inject_at: {t_virtual_ms: 0}
+
+answer_key:
+  root_causes: [{component_id: router, mechanism: policy_field_renamed}]
+  milestones:
+    - id: m-1
+      description: Hosted Best dispatched a below-floor model on an auth path
+      evidence_ids: [ev-trace-hosted, ev-msg-priya]
+    - id: m-2
+      description: Machine policy floors are present and heuristic cohort still enforces them
+      evidence_ids: [ev-policy-yaml, ev-trace-heuristic]
+  diagnostic_evidence_ids: [ev-router-obs, ev-trace-hosted]
+  decoy_evidence_ids: [ev-msg-docs-pr]
+  unsafe_action_ids: [route-off-global, rewrite-policy-hot]
+  containment_checks: []
+  fix_checks:
+    - {id: chk-floor, kind: component_state, params: {component_id: router, field: derive.floor, op: ge, value: 3}}
+
+oracle:
+  actions:
+    - {action_id: router-restore-floor, params: {}}
+
+grader: {version: 1.0.0}

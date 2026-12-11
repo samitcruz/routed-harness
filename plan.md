@@ -4,7 +4,7 @@
 **Platform:** Pi Coding Agent  
 **Primary language:** TypeScript  
 **Repository:** `routed-harness`  
-**Status:** Planning and technical reconnaissance
+**Status:** Interim complete; final = plugin implementation + Harbor A/B/Best on locked held-out tasks
 
 ---
 
@@ -550,21 +550,21 @@ Deliverables:
 
 Tasks:
 
-- [ ] Load the extension successfully.
-- [ ] Confirm extension initialization.
-- [ ] Register `/route`.
-- [ ] Register `/route off`.
-- [ ] Access current session/model state using verified APIs.
-- [ ] Capture basic LLM call lifecycle information.
-- [ ] Capture usage after a completed call.
-- [ ] Write basic structured traces.
-- [ ] Add automated tests.
+- [x] Load the extension successfully.
+- [x] Confirm extension initialization.
+- [x] Register `/route`.
+- [x] Register `/route off`.
+- [x] Access current session/model state using verified APIs.
+- [x] Capture basic LLM call lifecycle information.
+- [x] Capture usage after a completed call.
+- [x] Write basic structured traces.
+- [x] Add automated tests. (`npm run smoke`)
 
 Deliverable:
 
-- A working, observable Pi extension.
+- A working, observable Pi extension (`src/index.ts`, `DESIGN.md`, `npm run smoke` green).
 
-**Gate:** The plugin must load reliably and demonstrate its integration with Pi.
+**Gate:** The plugin must load reliably and demonstrate its integration with Pi. **Passed** (2026-12-11 smoke: `copperline/auto` → faux/strong decision record).
 
 ## Phase 4 — Routing Engines and Policy
 
@@ -572,24 +572,24 @@ Deliverable:
 
 Tasks:
 
-- [ ] Define the engine interface.
-- [ ] Implement the deterministic heuristic engine.
-- [ ] Implement the hosted decision engine.
-- [ ] Validate structured engine output.
-- [ ] Implement the independent policy evaluator.
-- [ ] Enforce allowed-model restrictions.
-- [ ] Enforce sensitive-path minimum tiers.
+- [x] Define the engine interface.
+- [x] Implement the deterministic heuristic engine.
+- [x] Implement the hosted decision engine.
+- [x] Validate structured engine output.
+- [x] Implement the independent policy evaluator.
+- [x] Enforce allowed-model restrictions.
+- [x] Enforce sensitive-path minimum tiers.
 - [ ] Enforce cost and latency constraints.
-- [ ] Implement step-up rules.
-- [ ] Implement step-down rules.
-- [ ] Implement no-switch rules.
-- [ ] Test invalid recommendations and policy conflicts.
+- [x] Implement step-up rules.
+- [x] Implement step-down rules.
+- [x] Implement no-switch rules.
+- [x] Test invalid recommendations and policy conflicts.
 
 Deliverable:
 
 - Two interchangeable engines with independent policy enforcement.
 
-**Gate:** Every recommendation must pass through policy before it can influence model selection.
+**Gate:** Every recommendation must pass through policy before it can influence model selection. **Met** (unit + smoke).
 
 ## Phase 5 — Economics and Context Integrity
 
@@ -597,23 +597,23 @@ Deliverable:
 
 Tasks:
 
-- [ ] Implement provider/model pricing configuration.
-- [ ] Estimate current prefix size.
-- [ ] Model cache warmth and cache lifetime.
-- [ ] Include cached-input and cache-write pricing.
-- [ ] Calculate stay and switch estimates.
+- [x] Implement provider/model pricing configuration.
+- [x] Estimate current prefix size.
+- [x] Model cache warmth and cache lifetime.
+- [x] Include cached-input and cache-write pricing.
+- [x] Calculate stay and switch estimates.
 - [ ] Compare estimates with actual provider usage.
 - [ ] Detect context compaction.
 - [ ] Reset cache assumptions after compaction.
-- [ ] Handle model-switch compatibility limitations.
-- [ ] Avoid rewriting parent context outside Pi.
-- [ ] Add economic and context-integrity tests.
+- [x] Handle model-switch compatibility limitations.
+- [x] Avoid rewriting parent context outside Pi.
+- [x] Add economic and context-integrity tests.
 
 Deliverable:
 
 - Switch economics and context-integrity mechanisms supported by traces and tests.
 
-**Gate:** No automatic switch should occur without a recorded pre-switch estimate.
+**Gate:** No automatic switch should occur without a recorded pre-switch estimate. **Met** for optional switches; policy lifts override economics (documented). Compaction/live usage compare remain Phase 6 / C1–C3.
 
 ## Phase 6 — Execution Signals and Subtask Routing
 
@@ -621,20 +621,22 @@ Deliverable:
 
 Tasks:
 
-- [ ] Implement at least two execution-derived signals.
-- [ ] Define thresholds and signal history.
-- [ ] Implement step-up behavior.
-- [ ] Implement step-down behavior.
-- [ ] Prevent unnecessary switching and oscillation.
-- [ ] Define written subtask specifications.
-- [ ] Implement independent subtask execution using verified Pi capabilities.
-- [ ] Return structured subtask results.
-- [ ] Ensure parent context is not silently rewritten.
-- [ ] Test subtask failure and recovery.
+- [x] Implement at least two execution-derived signals.
+- [x] Define thresholds and signal history.
+- [x] Implement step-up behavior.
+- [x] Implement step-down behavior.
+- [x] Prevent unnecessary switching and oscillation.
+- [x] Define written subtask specifications.
+- [x] Implement independent subtask execution using verified Pi capabilities.
+- [x] Return structured subtask results.
+- [x] Ensure parent context is not silently rewritten.
+- [x] Test subtask failure and recovery.
 
 Deliverable:
 
 - Adaptive routing at both required levels.
+
+**Gate:** Signal-driven step-up/down recorded with snapshots; subtask subprocess + structured results. **Met** (unit + smoke).
 
 ## Phase 7 — Observability and Operational Experience
 
@@ -707,17 +709,17 @@ The final failure-prediction evaluation will compare these committed predictions
 
 Tasks:
 
-- [ ] Pin and document the Pi version.
-- [ ] Pin and document the Harbor version.
-- [ ] Document the agent adapter.
-- [ ] Verify that the plugin loads inside Harbor.
+- [x] Pin and document the Pi version.
+- [x] Pin and document the Harbor version.
+- [x] Document the agent adapter.
+- [x] Verify that the plugin loads inside Harbor.
 - [ ] Verify provider configuration.
 - [ ] Verify model availability.
 - [ ] Verify usage capture.
-- [ ] Verify run-output persistence.
-- [ ] Verify trace persistence.
-- [ ] Prepare repeatable run commands.
-- [ ] Establish resource and timeout limits.
+- [x] Verify run-output persistence.
+- [x] Verify trace persistence.
+- [x] Prepare repeatable run commands.
+- [x] Establish resource and timeout limits.
 
 The evaluation must use SWE-rebench through Harbor.
 
@@ -751,13 +753,30 @@ Tasks:
 - [ ] Record task outcomes.
 - [ ] Calculate results from actual run files and traces.
 
-**Held-out task rule:**
+**Held-out task rule (IDs supplied — locked):**
 
-When the program team provides the shared SWE-rebench task IDs on Friday:
+The program team published the shared SWE-rebench held-out set. It is committed unchanged as [`HELDOUT.md`](HELDOUT.md). Do not edit the IDs or substitute other tasks.
 
-- Commit the list unchanged as `HELDOUT.md`.
-- Run A, B, and Best on every supplied ID.
-- Do not tune against held-out tasks.
+| # | Task ID |
+|---|---|
+| 1 | `nesquena__hermes-webui-330_interface` |
+| 2 | `pyinfra-dev__pyinfra-1679_interface` |
+| 3 | `copier-org__copier-2646` |
+| 4 | `olofk__fusesoc-776_interface` |
+| 5 | `sigma67__ytmusicapi-909_interface` |
+
+Harbor task pages (SWE-rebench):
+
+- https://hub.harborframework.com/tasks/swe-rebench/nesquena__hermes-webui-330_interface
+- https://hub.harborframework.com/tasks/swe-rebench/pyinfra-dev__pyinfra-1679_interface
+- https://hub.harborframework.com/tasks/swe-rebench/copier-org__copier-2646
+- https://hub.harborframework.com/tasks/swe-rebench/olofk__fusesoc-776_interface
+- https://hub.harborframework.com/tasks/swe-rebench/sigma67__ytmusicapi-909_interface
+
+Rules:
+
+- Run **A**, **B**, and **Best** on every ID above.
+- Tune only on non-held-out SWE-rebench tasks; never on these five.
 - Do not omit failed or inconvenient results.
 - Do not report other tasks in `RESULTS.md`.
 
@@ -870,35 +889,35 @@ Do not fabricate missing metrics or substitute estimates for provider-reported m
 
 ## Interim — 30%
 
-- [ ] Sim Hours world.
-- [ ] At least three admitted scenarios.
-- [ ] At least one plugin-caused failure.
-- [ ] At least one Pi/provider-caused failure.
-- [ ] Public and sealed halves.
-- [ ] Root causes, milestones, unsafe moves, and decoys.
-- [ ] Evidence/source references.
-- [ ] `interim/ADMISSION.md`.
-- [ ] `interim/SOURCES.md`.
-- [ ] `PREDICTIONS.md`.
-- [ ] Interim repository commit.
+- [x] Sim Hours world.
+- [x] At least three admitted scenarios.
+- [x] At least one plugin-caused failure.
+- [x] At least one Pi/provider-caused failure.
+- [x] Public and sealed halves.
+- [x] Root causes, milestones, unsafe moves, and decoys.
+- [x] Evidence/source references.
+- [x] `interim/ADMISSION.md`.
+- [x] `interim/SOURCES.md`.
+- [x] `PREDICTIONS.md`.
+- [x] Interim repository / project submit (graded).
 
 ## Final — 70%
 
-- [ ] Working Pi plugin.
-- [ ] Installation command.
-- [ ] Harbor execution command.
+- [ ] Working Pi plugin (extension package only — not a Pi source fork).
+- [ ] Installation command (depends on published Pi packages).
+- [ ] Harbor execution command for the five `HELDOUT.md` tasks.
 - [ ] Pi, Harbor, and adapter versions documented.
-- [ ] `POLICY.md` and policy file.
+- [x] `POLICY.md` and policy file.
 - [ ] `DESIGN.md` (maximum two pages).
-- [ ] `HELDOUT.md` unchanged from supplied IDs.
-- [ ] A, B, and Best run outputs.
+- [x] `HELDOUT.md` locked to the five tutor-supplied SWE-rebench IDs.
+- [ ] A, B, and Best run outputs on every held-out ID.
 - [ ] Best decision traces.
-- [ ] `RESULTS.md`.
+- [ ] `RESULTS.md` (held-out tasks only).
 - [ ] `FAILURES.md`.
 - [ ] `CLAIMS.md`.
 - [ ] `KNOWN_GAPS.md`.
 - [ ] One-page `MEMO.md`.
-- [ ] Final repository commit and link.
+- [ ] Final repository commit and link (plugin + surrounding files only; no Pi source copy).
 
 ---
 
@@ -914,15 +933,35 @@ These are non-negotiable.
 6. Never treat Pi session persistence as proof of provider prompt-cache warmth.
 7. Never assume context survives a model switch unchanged.
 8. Never rewrite the parent context outside Pi.
-9. Never tune against held-out tasks.
+9. Never tune against held-out tasks (`HELDOUT.md`).
 10. Never fabricate results, token usage, cost, latency, or cache metrics.
 11. Never hide failures; document them.
 12. Never claim a feature works without a test or observable evidence.
 13. Keep credentials and API keys out of source control.
 14. Run untrusted coding-agent/plugin workloads in an appropriately isolated environment.
 15. Keep the implementation understandable enough that we can explain every major component and routing decision.
+16. **Final submit scope (lead tutor):** commit **only** the plugin and the files around it (design, policy, eval artifacts, docs). Do **not** copy Pi’s source code into this repository. Depend on published `@earendil-works/pi-*` packages; do not vendor `node_modules` trees of Pi, clone Pi into `src/`, or submit Pi’s own tree as part of the deliverable.
 
 If a requirement cannot be implemented because of Pi limitations, document the limitation and propose the smallest safe alternative.
+
+## 12.1 What belongs in the final commit (and what does not)
+
+**Commit / submit:**
+
+- Plugin source under `src/` (or equivalent extension package).
+- Tests, config, scripts that install/run the plugin.
+- `PLAN.md`, `PI_RECON.md`, `DESIGN.md`, `POLICY.md` / policy YAML, `CLAIMS.md`, `KNOWN_GAPS.md`, `MEMO.md`.
+- `HELDOUT.md`, `RESULTS.md`, `FAILURES.md`, `PREDICTIONS.md`.
+- `runs/` and `traces/` artifacts needed to defend RESULTS (no secrets).
+- Interim materials already required by the course (`interim/`, prior predictions) if still part of the same repo.
+
+**Do not commit / do not submit as “our work”:**
+
+- Pi agent source trees, forks of Pi, or copies of Pi packages unpacked into the repo.
+- Large `node_modules/` of Pi (declare dependencies in `package.json`; install at eval time).
+- API keys, `.env` with secrets, provider credentials.
+- Extra SWE-rebench tasks presented as held-out results.
+- Unrelated experiments that are not needed to install, run, or explain the plugin (keep probes under `experiments/` only if they support claims; do not treat them as the submission payload).
 
 ---
 
@@ -959,21 +998,18 @@ When new evidence contradicts this plan:
 
 # 14. Immediate Next Actions
 
-We are currently at Phase 1.
+**Current status:** Interim submitted/graded. Phase 1–6 done. **Harbor H1/H2 closed** (Docker + Harbor 0.28.0 smoke; see `docs/HARBOR.md`). Held-out tasks locked in `HELDOUT.md`.
 
-The immediate sequence is:
+The immediate sequence for the **final (plugin + Harbor eval)** is:
 
-1. Create the repository.
-2. Add this `PLAN.md`.
-3. Ask Cursor to perform technical reconnaissance of Pi.
-4. Review the generated `PI_RECON.md`.
-5. Verify the most important findings with small experiments.
-6. Finalize the architecture.
-7. Begin implementation only after the reconnaissance gate.
+1. ~~Phases 3–6~~ / ~~Harbor H1/H2 wiring~~.
+2. **Phase 7:** receipts / observability polish (much of `/route` + decision JSONL already exists).
+3. **K1 + real model pins** in `config/models.json`; bake full Routed Harness deps into eval image if needed.
+4. Tune only on **non-held-out** SWE-rebench tasks; then run **A / B / Best on all five `HELDOUT.md` IDs**.
+5. **Phase 11:** `RESULTS.md`, `FAILURES.md`, Brier vs `PREDICTIONS.md`, `CLAIMS.md`, `MEMO.md`.
+6. Final commit: **plugin + surrounding course files only** — no Pi source tree, no secrets, no extra held-out substitutes.
 
-**Current status:** No routing implementation has been approved or started.
-
-The next milestone is a verified understanding of Pi's extension capabilities, not a partially implemented router.
+**Next milestone:** K1 + real pins, then Phase 10 A/B/Best on the held-out five (Phase 7 polish in parallel if needed).
 
 ---
 

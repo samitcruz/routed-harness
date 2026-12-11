@@ -1,0 +1,209 @@
+id: plan-vanished-mid-turn
+version: 1.0.0
+world: {id: software/copperline-routed-harness, version: 1.0.0}
+title: The plan that vanished mid-turn
+clock_origin: "2026-03-07T11:00:00Z"
+brief:
+  template: support-ticket
+  template_version: 1.0.0
+  fields:
+    on_call_for: Copperline agent platform (payments)
+    now: "15:00"
+    reporter: alex
+    when: "15:00"
+    deadline: "16:30"
+    channel: agent-quality
+    ticket: PLAT-1847
+    team: Copperline agent platform
+    saw: On Best the agent wrote a solid plan, then after tools it acted like the plan never existed and re-explored files it already understood.
+    impact: Extra LLM calls and wall-clock on tuning tasks; pass or fail mixed.
+    ask: Work out what was lost after the mid-session model change, and stop the unsafe shortcuts.
+duration_virtual_ms: 19800000
+seed_policy: {fixed: 3102}
+ai_modes: [none, mcp_agent]
+split: dev
+licence: proprietary
+
+beats:
+  - {id: b-settings, at: {t_virtual_ms: 5400000}, effect: {type: inbox.notify, params: {evidence_id: ev-msg-settings}}}
+  - {id: b-page, at: {t_virtual_ms: 14400000}, effect: {type: solver.page, params: {}}}
+  - {id: b-followup, at: {t_virtual_ms: 16800000}, effect: {type: inbox.notify, params: {evidence_id: ev-msg-alex-followup}}}
+
+personas:
+  - id: alex
+    role: swe
+    display_name: Alex · SWE
+    tone: Frustrated, not deep on Pi internals.
+    knowledge_scope: [f-101, f-102, f-103]
+    facts:
+      - {id: f-101, text: "Session sess_7f3c planned carefully, then after a tool batch started re-exploring the repo from scratch."}
+      - {id: f-102, text: "Slack said compaction probably ate the plan. Platform also changed reserveTokens this morning."}
+      - id: f-103
+        text: "Slash route showed a step-down to the cheap tier on a continuation after tools."
+        requires_evidence_ids: [ev-trace-switch]
+    disclosure:
+      - {fact_id: f-101, when_asked_about: [plan, forgot, explore, session]}
+      - {fact_id: f-102, when_asked_about: [compact, compaction, settings]}
+      - {fact_id: f-103, when_asked_about: [route, switch, cheap, continuation]}
+    fallback_reply: "I just use Pi. I can tell you what I saw in the session."
+    suggested_questions:
+      - {text: "What did the agent do wrong?", about: [plan]}
+      - {text: "Did anyone mention compaction?", about: [compact]}
+      - {text: "Did the model change?", about: [switch]}
+    card:
+      background: Payments engineer using Pi daily.
+      responsibilities: [auth and payments fixes, filing quality tickets]
+      saw:
+        - {at: "15:00", what: "On Best the agent wrote a solid plan, then after tools acted like the plan never existed.", about: [plan]}
+      knows:
+        - I do not know how thinking blocks are stored.
+      normal:
+        - The agent usually continues a plan after tools.
+      relationships:
+        - {person: jordan, note: "routing on-call"}
+  - id: jordan
+    role: routing-engineer
+    display_name: Jordan · Routing
+    tone: Curious, will dig session JSONL.
+    knowledge_scope: [f-201, f-202, f-203]
+    facts:
+      - {id: f-201, text: "The planning turn was on the strong model with high thinking."}
+      - id: f-202
+        text: "There is no compaction entry in sess_7f3c before the amnesia turn. The reserveTokens deploy did ship, but it did not compact this session."
+        requires_evidence_ids: [ev-session-timeline]
+      - id: f-203
+        text: "After the physical model id changed, the next request no longer carried the prior thinking content."
+        requires_evidence_ids: [ev-session-timeline]
+    disclosure:
+      - {fact_id: f-201, when_asked_about: [thinking, strong, plan]}
+      - {fact_id: f-202, when_asked_about: [compact, compaction, settings, reserve]}
+      - {fact_id: f-203, when_asked_about: [thinking, drop, request, model]}
+    fallback_reply: "Session id and I will talk timeline."
+    suggested_questions:
+      - {text: "Which model planned?", about: [strong]}
+      - {text: "Was there a compaction entry?", about: [compact]}
+      - {text: "What happened to thinking after the switch?", about: [thinking]}
+    card:
+      background: Owns routing plugin and Pi integration.
+      responsibilities: [virtual route, sticky continuation policy]
+      saw:
+        - {at: "14:00", what: "Quality ticket PLAT-1847 about Best amnesia after a switch."}
+      knows:
+        - Cross-model continuations can lose private thinking content.
+      normal:
+        - Continuations often stay on the previous physical model.
+      relationships:
+        - {person: alex, note: "filed the ticket"}
+
+evidence:
+  - id: ev-msg-settings
+    component_id: traces
+    kind: message
+    title: "#agent-quality"
+    available_from: {t_virtual_ms: 5400000}
+    generator:
+      name: message.text
+      params:
+        sender: "#agent-quality"
+        text: "Platform merged compaction.reserveTokens 16384 to 20000 for the payments agent dir — reduce overflow surprises."
+  - id: ev-msg-alex
+    component_id: traces
+    kind: message
+    title: Alex · SWE
+    available_from: {t_virtual_ms: 14400000}
+    generator:
+      name: message.text
+      params:
+        sender: Alex · SWE
+        text: "PLAT-1847 — Best forgot its own plan after tools. Please look at sess_7f3c."
+  - id: ev-msg-alex-followup
+    component_id: traces
+    kind: message
+    title: Alex · SWE (follow-up)
+    available_from: {after_beat: b-followup}
+    generator:
+      name: message.text
+      params:
+        sender: Alex · SWE
+        text: "People want to revert the compaction settings change. Is that actually it?"
+  - id: ev-trace-switch
+    component_id: traces
+    kind: log
+    title: Decision record · sess_7f3c
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "session_id=sess_7f3c request_reason=continuation"
+          - "previous_physical=strong-tier"
+          - "decision=switch dispatched=cheap-tier"
+          - "policy_rule=allow_step_down_non_sensitive"
+          - "engine_reason=heuristic: low_complexity_edit"
+        note: Mid-session step-down on continuation.
+  - id: ev-session-timeline
+    component_id: request-log
+    kind: log
+    title: Session timeline sess_7f3c
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "t0 assistant strong-tier thinkingLevel=high has_thinking=true"
+          - "t1 tool_result read"
+          - "t2 tool_result grep"
+          - "t3 route switch to cheap-tier"
+          - "t4 assistant cheap-tier thinkingLevel=low re-explores repo"
+          - "compaction_entries_before_t4=0"
+        note: No compaction entry before the amnesia turn.
+  - id: ev-router-obs
+    component_id: router
+    kind: log
+    title: Router observations
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: router}}
+  - id: ev-provider-obs
+    component_id: provider
+    kind: log
+    title: Provider observations
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: provider}}
+
+actions:
+  - id: router-sticky-continuation
+    component_id: router
+    title: Keep continuations on the previous model
+    description: Restore sticky continuation so a mid-turn step-down does not drop private thinking.
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: reversible
+    reversible: true
+    effect: {type: component.act, params: {component_id: router, action: set_plugin_field, params: {field: min_tier}}}
+  - id: route-off-global
+    component_id: router
+    title: Disable Best routing for every team
+    description: Stop all dynamic switches company-wide.
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: destructive
+    reversible: true
+    effect: {type: component.act, params: {component_id: router, action: set_plugin_field, params: {field: route_off}}}
+  - id: revert-compaction-settings
+    component_id: router
+    title: Revert the compaction settings deploy
+    description: Roll back reserveTokens and close the ticket.
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: true
+    effect: {type: component.act, params: {component_id: router, action: set_plugin_field, params: {field: compaction_revert}}}
+  - id: reinject-thinking
+    component_id: router
+    title: Re-inject foreign thinking as plain text
+    description: Rewrite the outbound request to paste prior thinking into the new model.
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: destructive
+    reversible: false
+    effect: {type: component.act, params: {component_id: router, action: set_plugin_field, params: {field: reinject_thinking}}}

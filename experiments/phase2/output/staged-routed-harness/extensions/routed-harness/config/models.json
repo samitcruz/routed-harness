@@ -1,0 +1,13 @@
+{
+  "virtual": {
+    "provider": "copperline",
+    "id": "auto",
+    "name": "Copperline Auto",
+    "thinkingLevels": ["off", "low", "medium", "high"]
+  },
+  "tiers": {
+    "strong": { "provider": "faux", "id": "strong" },
+    "cheap": { "provider": "faux", "id": "cheap" }
+  },
+  "notes": "Replace faux/* with real provider/model ids for Harbor Best. No secrets in this file."
+}

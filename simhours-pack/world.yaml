@@ -1,0 +1,47 @@
+# Copperline — fictional payments company agent platform (TRP2 Week 1 Interim).
+# World v2 in domain software. Healthy system only; faults live in scenarios.
+id: software/copperline-routed-harness
+version: 1.0.0
+domain: software
+title: Copperline Routed Harness
+description: |
+  Copperline is a payments company. Engineers run the Pi coding agent on auth, ledger
+  and payments services. Harbor evaluates pinned baselines A and B and a Best configuration
+  that uses a routing plugin (virtual model) to pick a physical LLM per call. A usage meter
+  watches spend; session traces and request logs support on-call. Feature flags can disable
+  dynamic routing. This world is healthy: incidents are planted by scenarios.
+components:
+  - id: tasks
+    use: software/task-runner@1.0.0
+    title: Harbor / Pi tasks
+  - id: router
+    use: software/model-router@1.0.0
+    title: Routed Harness plugin
+  - id: provider
+    use: software/llm-provider@1.0.0
+    title: LLM providers
+  - id: meter
+    use: software/usage-meter@1.0.0
+    title: Usage meter
+  - id: flags
+    use: software/feature-flag-service@1.0.0
+    title: Feature flags
+  - id: request-log
+    use: builtin/message_log@1
+    title: Request log
+    props: {partitions: 1, rate_per_min: 80, retention_hours: 48}
+  - id: traces
+    use: builtin/message_log@1
+    title: Decision traces
+    props: {partitions: 1, rate_per_min: 40, retention_hours: 168}
+  - id: ci
+    use: builtin/message_log@1
+    title: Harbor CI jobs
+    props: {partitions: 1, rate_per_min: 10, retention_hours: 168}
+  # Observability for project check: message_log counts as logs; meter provides usage metrics.
+connectors:
+  - {id: tasks-to-router, from: tasks.tasks_out, to: router.tasks_in, kind: query}
+  - {id: router-to-provider, from: router.requests_out, to: provider.requests_in, kind: query}
+  - {id: provider-to-router, from: provider.responses_out, to: router.responses_in, kind: query}
+  - {id: router-to-tasks, from: router.results_out, to: tasks.results_in, kind: query}
+  - {id: provider-usage, from: provider.usage_out, to: meter.usage_in, kind: stream}

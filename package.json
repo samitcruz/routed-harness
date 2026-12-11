@@ -1,16 +1,28 @@
 {
-  "name": "technical-challenge---pi",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "directories": {
-    "doc": "docs"
+  "name": "routed-harness",
+  "version": "0.6.0",
+  "description": "Routed Harness — Pi extension for policy-controlled model routing (TRP2 Week 1)",
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "smoke": "node scripts/smoke-load.mjs",
+    "test": "node --experimental-strip-types --import ./tests/register-ts.mjs --test tests/unit/*.test.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs"
+  "keywords": ["pi", "extension", "routing"],
+  "license": "UNLICENSED",
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "^1.8.0"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-ai": "^1.8.0",
+    "@earendil-works/pi-coding-agent": "^1.8.0",
+    "typescript": "^5.8.0"
+  },
+  "pi": {
+    "extensions": ["./src/index.ts"]
+  }
 }

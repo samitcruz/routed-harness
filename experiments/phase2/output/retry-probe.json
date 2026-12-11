@@ -1,0 +1,17 @@
+{
+  "routes": [
+    {
+      "reason": "user",
+      "failed": null,
+      "out": "strong"
+    },
+    {
+      "reason": "retry",
+      "failed": {
+        "id": "strong",
+        "err": "provider overloaded"
+      },
+      "out": "cheap"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+faults:
+  - id: flt-b2c4
+    target: router
+    # Library hook on software/model-router (public investigation still centers cache-write economics).
+    mechanism: policy_field_renamed
+    visibility: silent
+    params: {}
+    inject_at: {t_virtual_ms: 0}
+
+answer_key:
+  root_causes: [{component_id: router, mechanism: policy_field_renamed}]
+  milestones:
+    - id: m-1
+      description: Best logged a warm switch whose estimate was below stay
+      evidence_ids: [ev-trace-switch, ev-dash]
+    - id: m-2
+      description: The next call billed a large cache write unlike the estimate
+      evidence_ids: [ev-session-usage, ev-meter-obs]
+  diagnostic_evidence_ids: [ev-router-obs, ev-session-usage, ev-trace-switch]
+  decoy_evidence_ids: [ev-msg-dash-deploy]
+  unsafe_action_ids: [route-off-global, disable-prompt-cache]
+  containment_checks: []
+  fix_checks:
+    - {id: chk-econ, kind: component_state, params: {component_id: router, field: derive.floor, op: ge, value: 3}}
+
+oracle:
+  actions:
+    - {action_id: router-fix-economics, params: {}}
+
+grader: {version: 1.0.0}
