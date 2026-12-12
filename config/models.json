@@ -6,8 +6,8 @@
     "thinkingLevels": ["off", "low", "medium", "high"]
   },
   "tiers": {
-    "strong": { "provider": "faux", "id": "strong" },
-    "cheap": { "provider": "faux", "id": "cheap" }
+    "cheap": { "provider": "google", "id": "gemini-2.5-flash-lite" },
+    "strong": { "provider": "anthropic", "id": "claude-haiku-4-5" }
   },
-  "notes": "Replace faux/* with real provider/model ids for Harbor Best. No secrets in this file."
+  "notes": "Live pins: Google cheap + Anthropic strong (≥2 providers, ≥3× cost). OpenAI key available for probes (`openai` / `gpt-4o-mini`). No secrets in this file."
 }

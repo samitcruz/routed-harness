@@ -1,0 +1,13 @@
+{
+    "ts":  "2026-12-12T13:12:12.5849895Z",
+    "engineTried":  "hosted",
+    "harborExit":  0,
+    "evidenceFiles":  [
+                          "C:\\Users\\samue\\Desktop\\10\\Week 1\\Technical Challenge - PI\\experiments\\phase2\\output\\harbor-hosted-trial\\jobs\\2026-12-12__16-07-30\\harbor-marker-smoke__9UcgaN5\\agent\\pi\\sessions\\2026-12-12T13-10-42-904Z_01a26a60-8fd6-757d-9c6d-e32e2f62f113.jsonl",
+                          "C:\\Users\\samue\\Desktop\\10\\Week 1\\Technical Challenge - PI\\experiments\\phase2\\output\\harbor-hosted-trial\\jobs\\2026-12-12__16-07-30\\harbor-marker-smoke__9UcgaN5\\agent\\pi.txt",
+                          "C:\\Users\\samue\\Desktop\\10\\Week 1\\Technical Challenge - PI\\experiments\\phase2\\output\\harbor-hosted-trial\\jobs\\2026-12-12__16-07-30\\harbor-marker-smoke__9UcgaN5\\artifacts\\logs\\agent\\pi\\sessions\\2026-12-12T13-10-42-904Z_01a26a60-8fd6-757d-9c6d-e32e2f62f113.jsonl",
+                          "C:\\Users\\samue\\Desktop\\10\\Week 1\\Technical Challenge - PI\\experiments\\phase2\\output\\harbor-hosted-trial\\jobs\\2026-12-12__16-07-30\\harbor-marker-smoke__9UcgaN5\\artifacts\\logs\\agent\\pi.txt"
+                      ],
+    "bestLocked":  "heuristic",
+    "rationale":  "Hosted substitute trial recorded; default lock remains heuristic for held-out (tiny n / free-tier)."
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a26a60-8fd6-757d-9c6d-e32e2f62f113",
+  "agent": {
+    "name": "pi",
+    "version": "1.8.0",
+    "model_name": "copperline/auto"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-12T13:10:43.554Z",
+      "source": "user",
+      "message": "Write a single file `/app/hello.txt` containing exactly the line `harbor-smoke-ok`.\nDo not do anything else. When finished, stop.",
+      "extra": {
+        "pi_event_id": "3049808f",
+        "pi_parent_id": "ccf29d11"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-12T13:10:45.136Z",
+      "source": "agent",
+      "model_name": "copperline/auto",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "00b2e4df",
+        "pi_parent_id": "62f3f0ce",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 0,
+    "total_completion_tokens": 0,
+    "total_cached_tokens": 0,
+    "total_steps": 2,
+    "extra": {
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "pi_total_tokens": 0
+    }
+  }
+}

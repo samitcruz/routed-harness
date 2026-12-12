@@ -1,0 +1,9 @@
+{
+    "ts":  "2026-12-12T14:57:02.0381874Z",
+    "config":  "Best",
+    "taskId":  "olofk__fusesoc-776_interface",
+    "outDir":  "C:\\Users\\samue\\Desktop\\10\\Week 1\\Technical Challenge - PI\\runs\\04-best-olofk__fusesoc-776_interface",
+    "status":  "failed_or_nonzero",
+    "harborExit":  2,
+    "traces":  "C:\\Users\\samue\\Desktop\\10\\Week 1\\Technical Challenge - PI\\traces\\04-olofk__fusesoc-776_interface"
+}

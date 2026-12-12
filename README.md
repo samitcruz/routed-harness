@@ -1,13 +1,20 @@
 # Routed Harness
 
 Pi coding-agent **extension** for policy-controlled model routing (TRP2 Week 1).  
-Depends on published `@earendil-works/pi-coding-agent` — **does not** vendor Pi source.
+Depends on published `@earendil-works/pi-coding-agent@1.8.0` — **does not** vendor Pi source.
 
-## Status
+## Final deliverables
 
-- Phases 3–6: virtual `copperline/auto`, engines, policy, economics, signals, `route_subtask`
-- Harbor H1/H2 smoke closed under Docker — see [docs/HARBOR.md](docs/HARBOR.md)
-- Design: [DESIGN.md](DESIGN.md)
+| File / path | Role |
+|---|---|
+| `src/`, `config/`, `agents/` | Plugin |
+| `POLICY.md`, `POLICY.yaml` | Policy (YAML also under `config/policy.yaml`) |
+| `DESIGN.md`, `PI_RECON.md`, `plan.md`, `SUBTASK.md` | Design / recon |
+| `HELDOUT.md` | Locked five SWE-rebench IDs |
+| `PREDICTIONS.md` | Interim freeze (do not rewrite probabilities) |
+| `RESULTS.md`, `FAILURES.md`, `CLAIMS.md`, `MEMO.md`, `KNOWN_GAPS.md` | Final writeup |
+| `runs/`, `traces/` | Eval artifacts (no secrets) |
+| `docs/HARBOR.md` | Harbor 0.28.0 runbook |
 
 ## Install
 
@@ -15,43 +22,34 @@ Depends on published `@earendil-works/pi-coding-agent` — **does not** vendor P
 npm install
 ```
 
-Requires Node 20+ and the peer package (installed as a devDependency for local smoke).
+Keys: copy `.env.example` → gitignored `.env`, then `. .\scripts\use-env.ps1`.
 
-## Run with Pi CLI
+## Run with Pi
 
 ```bash
-# Interactive Best (after replacing faux/* in config/models.json with real models + credentials)
 npx pi -e ./src/index.ts --model copperline/auto
-
-# Status / disable routing (inside a Pi session)
-/route
-/route off
 ```
 
-Point `config/models.json` `tiers.strong` / `tiers.cheap` at catalog models your auth can use before Harbor Best.
+`/route` · `/route off` inside a session. Tiers in `config/models.json` (live pins: Google cheap + Anthropic strong).
 
-## Smoke test (no paid APIs)
+## Smoke
 
 ```bash
 npm run smoke
+npm test
 ```
 
-Uses a faux provider; expects `experiments/phase3/output/smoke/traces/decisions.jsonl`.
-
-## Harbor smoke
+Live Harbor Best (real keys):
 
 ```powershell
-.\experiments\phase2\scripts\harbor-preflight.ps1
-.\experiments\phase2\scripts\harbor-marker-smoke.ps1
-.\experiments\phase2\scripts\harbor-best-smoke.ps1
+. .\scripts\use-env.ps1
+.\experiments\phase2\scripts\harbor-live-smoke.ps1
 ```
 
-Details: [docs/HARBOR.md](docs/HARBOR.md).
+Held-out A/B/Best: `.\scripts\heldout-run.ps1` (needs free disk + healthy Docker). See `docs/HARBOR.md`.
 
-## Held-out eval
+## Hygiene
 
-See [HELDOUT.md](HELDOUT.md). A / B / Best on those five tasks is Phase 10 (needs K1 + real model pins).
-
-## Repo hygiene
-
-Commit the plugin (`src/`, `config/`), design/docs, and eval artifacts. Do **not** copy Pi’s source tree into this repository.
+- Never commit `.env` or API keys.
+- Never vendor Pi source into this repo.
+- Engine lock: `config/engine-lock.json` → Best = **heuristic**.

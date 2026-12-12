@@ -1,6 +1,5 @@
 import type { Usage } from "@earendil-works/pi-ai";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
-import { Type } from "typebox";
 import type { ModelsConfig } from "../config.js";
 import { loadAgentSpec } from "./spec.js";
 import { spawnSubtask } from "./spawn.js";
@@ -29,6 +28,19 @@ function toUsage(u: {
 	};
 }
 
+/** Plain JSON Schema — avoids shipping `typebox` into Harbor trials (upload was too slow). */
+const routeSubtaskParams = {
+	type: "object",
+	properties: {
+		prompt: { type: "string", description: "Task for the subagent" },
+		agent: {
+			type: "string",
+			description: 'Agent name under agents/ (default "scout")',
+		},
+	},
+	required: ["prompt"],
+} as const;
+
 /**
  * Register `route_subtask` — Level-two independent subtask via Pi subprocess.
  * Always attempts appendUsage on success (local half of S1).
@@ -43,14 +55,10 @@ export function registerSubtaskTool(
 		description:
 			"Run an independent Routed Harness subtask in a fresh Pi process (written agent spec). Does not rewrite parent context. Prefer for scoped recon.",
 		promptSnippet: "route_subtask: isolated scout/recon in a child Pi process",
-		parameters: Type.Object({
-			prompt: Type.String({ description: "Task for the subagent" }),
-			agent: Type.Optional(
-				Type.String({ description: 'Agent name under agents/ (default "scout")' }),
-			),
-		}),
+		parameters: routeSubtaskParams as never,
 		async execute(_toolCallId, params, signal, onUpdate, ctx) {
-			const agentName = params.agent?.trim() || "scout";
+			const p = params as { prompt: string; agent?: string };
+			const agentName = p.agent?.trim() || "scout";
 			let spec;
 			try {
 				spec = loadAgentSpec(agentName);
@@ -73,7 +81,7 @@ export function registerSubtaskTool(
 
 			const result = await spawnSubtask({
 				cwd: ctx.cwd,
-				prompt: params.prompt,
+				prompt: p.prompt,
 				spec,
 				model,
 				signal,

@@ -1,0 +1,15 @@
+{
+    "ts":  "2026-12-12T13:07:15.1646967Z",
+    "liveOk":  true,
+    "engine":  "heuristic",
+    "decisionCount":  1,
+    "evidenceFiles":  [
+                          "C:\\Users\\samue\\Desktop\\10\\Week 1\\Technical Challenge - PI\\experiments\\phase2\\output\\harbor-live-smoke\\jobs\\2026-12-12__16-00-48\\harbor-marker-smoke__dz43M65\\agent\\pi\\sessions\\2026-12-12T13-05-32-185Z_01a26a5b-d218-76d9-b3f6-efae843ba5d5.jsonl",
+                          "C:\\Users\\samue\\Desktop\\10\\Week 1\\Technical Challenge - PI\\experiments\\phase2\\output\\harbor-live-smoke\\jobs\\2026-12-12__16-00-48\\harbor-marker-smoke__dz43M65\\agent\\pi.txt",
+                          "C:\\Users\\samue\\Desktop\\10\\Week 1\\Technical Challenge - PI\\experiments\\phase2\\output\\harbor-live-smoke\\jobs\\2026-12-12__16-00-48\\harbor-marker-smoke__dz43M65\\artifacts\\logs\\agent\\pi\\sessions\\2026-12-12T13-05-32-185Z_01a26a5b-d218-76d9-b3f6-efae843ba5d5.jsonl",
+                          "C:\\Users\\samue\\Desktop\\10\\Week 1\\Technical Challenge - PI\\experiments\\phase2\\output\\harbor-live-smoke\\jobs\\2026-12-12__16-00-48\\harbor-marker-smoke__dz43M65\\artifacts\\logs\\agent\\pi.txt"
+                      ],
+    "decisionSnippet":  "{\"type\":\"custom\",\"customType\":\"routed-harness.decision\",\"data\":{\"ts\":\"2026-12-12T13:05:33.298Z\",\"virtual\":{\"provider\":\"copperline\",\"id\":\"auto\",\"thinkingLevel\":\"medium\"},\"reason\":\"user\",\"engine\":{\"id\":\"heuristic\",\"reason\":\"user_default_strong\"},\"policy\":{\"ruleId\":\"engine_ok\",\"decision\":\"allow\"},\"econ",
+    "receiptSnippet":  "{\"type\":\"custom\",\"customType\":\"routed-harness.receipt\",\"data\":{\"ts\":\"2026-12-12T13:05:34.108Z\",\"decisionCount\":1,\"engine\":\"heuristic\",\"tiersSeen\":[\"anthropic/claude-haiku-4-5\"],\"lastDispatch\":\"anthropic/claude-haiku-4-5:medium\",\"decisions\":[{\"ts\":\"2026-12-12T13:05:33.298Z\",\"reason\":\"user\",\"engine\":\"",
+    "note":  "Free-tier live smoke OK: boot+decision+receipt; dispatch anthropic/claude-haiku-4-5"
+}

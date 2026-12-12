@@ -1,0 +1,152 @@
+[
+    {
+        "config":  "A",
+        "taskId":  "copier-org__copier-2646",
+        "harborExit":  120,
+        "status":  "failed_or_nonzero",
+        "runHint":  "error",
+        "bestEvidenceFiles":  "",
+        "outDir":  "C:\\Users\\samue\\Desktop\\10\\Week 1\\Technical Challenge - PI\\runs\\03-a-copier-org__copier-2646",
+        "ts":  "2026-12-12T17:25:00.2420898Z"
+    },
+    {
+        "config":  "B",
+        "taskId":  "copier-org__copier-2646",
+        "harborExit":  120,
+        "status":  "failed_or_nonzero",
+        "runHint":  "n/a",
+        "bestEvidenceFiles":  "",
+        "outDir":  "C:\\Users\\samue\\Desktop\\10\\Week 1\\Technical Challenge - PI\\runs\\03-b-copier-org__copier-2646",
+        "ts":  "2026-12-12T17:26:18.8590950Z"
+    },
+    {
+        "config":  "Best",
+        "taskId":  "copier-org__copier-2646",
+        "harborExit":  0,
+        "status":  "completed",
+        "runHint":  "error",
+        "bestEvidenceFiles":  0,
+        "outDir":  "C:\\Users\\samue\\Desktop\\10\\Week 1\\Technical Challenge - PI\\runs\\03-best-copier-org__copier-2646",
+        "ts":  "2026-12-12T16:32:15.6445253Z"
+    },
+    {
+        "config":  "A",
+        "taskId":  "nesquena__hermes-webui-330_interface",
+        "harborExit":  1,
+        "status":  "failed_or_nonzero",
+        "runHint":  "error",
+        "bestEvidenceFiles":  "",
+        "outDir":  "C:\\Users\\samue\\Desktop\\10\\Week 1\\Technical Challenge - PI\\runs\\01-a-nesquena__hermes-webui-330_interface",
+        "ts":  "2026-12-12T17:19:09.7229866Z"
+    },
+    {
+        "config":  "B",
+        "taskId":  "nesquena__hermes-webui-330_interface",
+        "harborExit":  0,
+        "status":  "completed",
+        "runHint":  "error",
+        "bestEvidenceFiles":  "",
+        "outDir":  "C:\\Users\\samue\\Desktop\\10\\Week 1\\Technical Challenge - PI\\runs\\01-b-nesquena__hermes-webui-330_interface",
+        "ts":  "2026-12-12T17:19:38.2799997Z"
+    },
+    {
+        "config":  "Best",
+        "taskId":  "nesquena__hermes-webui-330_interface",
+        "harborExit":  0,
+        "status":  "completed",
+        "runHint":  "error",
+        "bestEvidenceFiles":  0,
+        "outDir":  "C:\\Users\\samue\\Desktop\\10\\Week 1\\Technical Challenge - PI\\runs\\01-best-nesquena__hermes-webui-330_interface",
+        "ts":  "2026-12-12T17:20:50.7625130Z"
+    },
+    {
+        "config":  "A",
+        "taskId":  "olofk__fusesoc-776_interface",
+        "harborExit":  1,
+        "status":  "failed_or_nonzero",
+        "runHint":  "n/a",
+        "bestEvidenceFiles":  "",
+        "outDir":  "C:\\Users\\samue\\Desktop\\10\\Week 1\\Technical Challenge - PI\\runs\\04-a-olofk__fusesoc-776_interface",
+        "ts":  "2026-12-12T16:38:49.7120928Z"
+    },
+    {
+        "config":  "B",
+        "taskId":  "olofk__fusesoc-776_interface",
+        "harborExit":  2,
+        "status":  "failed_or_nonzero",
+        "runHint":  "error",
+        "bestEvidenceFiles":  "",
+        "outDir":  "C:\\Users\\samue\\Desktop\\10\\Week 1\\Technical Challenge - PI\\runs\\04-b-olofk__fusesoc-776_interface",
+        "ts":  "2026-12-12T14:56:52.7199889Z"
+    },
+    {
+        "config":  "Best",
+        "taskId":  "olofk__fusesoc-776_interface",
+        "harborExit":  2,
+        "status":  "failed_or_nonzero",
+        "runHint":  "n/a",
+        "bestEvidenceFiles":  0,
+        "outDir":  "C:\\Users\\samue\\Desktop\\10\\Week 1\\Technical Challenge - PI\\runs\\04-best-olofk__fusesoc-776_interface",
+        "ts":  "2026-12-12T14:57:02.0381874Z"
+    },
+    {
+        "config":  "A",
+        "taskId":  "pyinfra-dev__pyinfra-1679_interface",
+        "harborExit":  0,
+        "status":  "completed",
+        "runHint":  "error",
+        "bestEvidenceFiles":  "",
+        "outDir":  "C:\\Users\\samue\\Desktop\\10\\Week 1\\Technical Challenge - PI\\runs\\02-a-pyinfra-dev__pyinfra-1679_interface",
+        "ts":  "2026-12-12T17:22:02.2290764Z"
+    },
+    {
+        "config":  "B",
+        "taskId":  "pyinfra-dev__pyinfra-1679_interface",
+        "harborExit":  0,
+        "status":  "completed",
+        "runHint":  "error",
+        "bestEvidenceFiles":  "",
+        "outDir":  "C:\\Users\\samue\\Desktop\\10\\Week 1\\Technical Challenge - PI\\runs\\02-b-pyinfra-dev__pyinfra-1679_interface",
+        "ts":  "2026-12-12T17:23:04.4187069Z"
+    },
+    {
+        "config":  "Best",
+        "taskId":  "pyinfra-dev__pyinfra-1679_interface",
+        "harborExit":  120,
+        "status":  "failed_or_nonzero",
+        "runHint":  "error",
+        "bestEvidenceFiles":  0,
+        "outDir":  "C:\\Users\\samue\\Desktop\\10\\Week 1\\Technical Challenge - PI\\runs\\02-best-pyinfra-dev__pyinfra-1679_interface",
+        "ts":  "2026-12-12T17:24:14.9606159Z"
+    },
+    {
+        "config":  "A",
+        "taskId":  "sigma67__ytmusicapi-909_interface",
+        "harborExit":  2,
+        "status":  "failed_or_nonzero",
+        "runHint":  "n/a",
+        "bestEvidenceFiles":  "",
+        "outDir":  "C:\\Users\\samue\\Desktop\\10\\Week 1\\Technical Challenge - PI\\runs\\05-a-sigma67__ytmusicapi-909_interface",
+        "ts":  "2026-12-12T14:57:15.9830137Z"
+    },
+    {
+        "config":  "B",
+        "taskId":  "sigma67__ytmusicapi-909_interface",
+        "harborExit":  2,
+        "status":  "failed_or_nonzero",
+        "runHint":  "n/a",
+        "bestEvidenceFiles":  "",
+        "outDir":  "C:\\Users\\samue\\Desktop\\10\\Week 1\\Technical Challenge - PI\\runs\\05-b-sigma67__ytmusicapi-909_interface",
+        "ts":  "2026-12-12T14:57:33.2643751Z"
+    },
+    {
+        "config":  "Best",
+        "taskId":  "sigma67__ytmusicapi-909_interface",
+        "harborExit":  2,
+        "status":  "failed_or_nonzero",
+        "runHint":  "n/a",
+        "bestEvidenceFiles":  0,
+        "outDir":  "C:\\Users\\samue\\Desktop\\10\\Week 1\\Technical Challenge - PI\\runs\\05-best-sigma67__ytmusicapi-909_interface",
+        "ts":  "2026-12-12T14:57:48.7170176Z"
+    }
+]

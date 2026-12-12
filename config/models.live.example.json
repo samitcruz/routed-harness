@@ -1,0 +1,13 @@
+{
+  "virtual": {
+    "provider": "copperline",
+    "id": "auto",
+    "name": "Copperline Auto",
+    "thinkingLevels": ["off", "low", "medium", "high"]
+  },
+  "tiers": {
+    "cheap": { "provider": "google", "id": "gemini-2.5-flash-lite" },
+    "strong": { "provider": "anthropic", "id": "claude-haiku-4-5" }
+  },
+  "notes": "Example live pins (≥3× cost via Google cheap + Anthropic strong). Copy into config/models.json after keys work. OpenAI mid-tier option: {\"provider\":\"openai\",\"id\":\"gpt-4o-mini\"}. No secrets in this file."
+}

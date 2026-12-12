@@ -13,7 +13,8 @@ Update as gaps close. Do not delete resolved rows — mark **Resolved** with dat
 | C4 | `minCacheableTokens` / prefix eligibility | Open | Estimates may overstate cacheability | Confirm per provider docs + logs |
 | S1 | Subagent child usage in Harbor accounting | Partially closed | Local `appendUsage` wired; Harbor totals unknown | `route_subtask` calls `pi.appendUsage({ kind: "subagent" })` (Phase 6). Verify Harbor trajectory/context totals on a real trial |
 | E1 | Hosted engine credentials (Jev/TypeSafe or substitute) | Partially closed | Real classifier optional; substitute ships | `ROUTED_ENGINE=hosted` uses `config/hosted.json` classifier when in registry; else deterministic keyword/complexity **substitute** in `src/engines/hosted.ts` (still must pass `policy.enforce`). Provision TypeSafe/Jev key to enable live classify. |
-| K1 | Production API keys for eval pool | Open | Cannot run A/B/Best for real | Configure keys outside repo; never commit secrets |
+| K1 | Production API keys for eval pool | Partially closed | Live smoke green; held-out infra-blocked | `.env` + `scripts/use-env.ps1`. Tiers pinned. Never commit secrets. |
+| H3 | SWE-rebench agent setup / Pi bake | Partially closed | Bake recipe verified; final wave hit disk/Docker I/O | nvm TLS (F1); Node floor (F3b); disk/I/O (F4). Fix bake Node 22.21.1 + Pi; free disk + restart Docker; re-run `scripts/heldout-run.ps1` |
 | V1 | Post-compaction virtual state + `direct` reason | Partially closed | State resume **Verified**; compact+direct path not seen | Extend faux/long session compact probe |
 
 ## Closed in Phase 2 (for reference)

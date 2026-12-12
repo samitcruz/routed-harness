@@ -1,6 +1,6 @@
 {
   "name": "routed-harness",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Routed Harness — Pi extension for policy-controlled model routing (TRP2 Week 1)",
   "type": "module",
   "main": "src/index.ts",
@@ -12,7 +12,11 @@
     "test": "node --experimental-strip-types --import ./tests/register-ts.mjs --test tests/unit/*.test.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
-  "keywords": ["pi", "extension", "routing"],
+  "keywords": [
+    "pi",
+    "extension",
+    "routing"
+  ],
   "license": "UNLICENSED",
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": "^1.8.0"
@@ -23,6 +27,8 @@
     "typescript": "^5.8.0"
   },
   "pi": {
-    "extensions": ["./src/index.ts"]
+    "extensions": [
+      "./src/index.ts"
+    ]
   }
 }

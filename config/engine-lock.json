@@ -1,0 +1,6 @@
+{
+  "ts": "2026-12-12T13:12:12.5849895Z",
+  "engineTried": "hosted",
+  "bestLocked": "heuristic",
+  "rationale": "Hosted substitute trial recorded on copperline/harbor-marker-smoke; default lock remains heuristic for held-out (tiny n / free-tier)."
+}

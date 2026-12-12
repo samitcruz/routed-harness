@@ -3,12 +3,33 @@ npm-debug.log*
 .DS_Store
 .env
 .env.*
+!.env.example
 *.local
+secrets/
+*.pem
+*.key
+!*.example.key
 .pi/
 dist/
 coverage/
 *.log
 agent-tools/
+**/__pycache__/
+*.pyc
+
+# Regenerable Harbor staging (recreate via stage-routed-harness.ps1)
+experiments/phase2/output/staged-routed-harness/
+
+# Local CLI noise under runs/
+runs/*.err
+runs/*.err.log
+runs/dl-*.log
+runs/h-*.log
+runs/h-*.err
+runs/tasks-*.log
+runs/tasks-*.err
+runs/download-*.log
+runs/heldout-summary-console.txt
 
 # Never vendor Pi into this repo (final submit = plugin + surrounding files only)
 vendor/

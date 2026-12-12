@@ -1,11 +1,16 @@
 /**
- * Routed Harness — Phase 6 extension.
+ * Routed Harness — Phase 7 extension.
  * Load: `pi -e ./src/index.ts --model copperline/auto`
  */
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { registerRouteCommand } from "./commands/route.js";
 import { loadModelsConfig } from "./config.js";
-import { writeBoot, writeDecision } from "./observability/trace.js";
+import { buildReceipt, writeReceipt } from "./observability/receipt.js";
+import {
+	writeBoot,
+	writeDecision,
+	type DecisionRecord,
+} from "./observability/trace.js";
 import { runPipeline, type RouterState } from "./route/pipeline.js";
 import { emptySignals } from "./signals/history.js";
 import { registerSubtaskTool } from "./subtask/tool.js";
@@ -17,28 +22,61 @@ export default function (pi: ExtensionAPI) {
 	let liveToolErrorStreak = 0;
 	let lastCwd: string | undefined;
 	let booted = false;
+	const decisionBuffer: DecisionRecord[] = [];
+	let receiptWritten = false;
+
+	const engineId = () => process.env.ROUTED_ENGINE ?? "heuristic";
 
 	const bootOnce = (cwd?: string) => {
 		if (booted) return;
 		booted = true;
 		lastCwd = cwd ?? lastCwd;
 		writeBoot(pi, {
-			phase: 6,
-			engine: process.env.ROUTED_ENGINE ?? "heuristic",
+			phase: 7,
+			engine: engineId(),
 			virtual: `${config.virtual.provider}/${config.virtual.id}`,
 			strong: `${config.tiers.strong.provider}/${config.tiers.strong.id}`,
 			cheap: `${config.tiers.cheap.provider}/${config.tiers.cheap.id}`,
 		});
 	};
 
-	pi.on("session_start", (_event, ctx) => {
+	const emitReceipt = (cwd?: string) => {
+		if (receiptWritten || decisionBuffer.length === 0) return;
+		receiptWritten = true;
+		writeReceipt(pi, cwd ?? lastCwd, buildReceipt(decisionBuffer, engineId()));
+	};
+
+	const maybeForceVirtual = async (ctx: { model?: { provider: string; id: string }; modelRegistry: { find: (p: string, id: string) => unknown }; cwd?: string }) => {
+		const force =
+			process.env.ROUTED_FORCE_VIRTUAL === "1" ||
+			process.env.ROUTED_BEST === "1";
+		if (!force) return;
+		const cur = ctx.model;
+		if (
+			cur?.provider === config.virtual.provider &&
+			cur?.id === config.virtual.id
+		) {
+			return;
+		}
+		const virtual = ctx.modelRegistry.find(
+			config.virtual.provider,
+			config.virtual.id,
+		);
+		if (virtual) {
+			await pi.setModel(virtual as Parameters<typeof pi.setModel>[0]);
+		}
+	};
+
+	pi.on("session_start", async (_event, ctx) => {
 		lastCwd = ctx.cwd;
 		bootOnce(ctx.cwd);
+		await maybeForceVirtual(ctx);
 	});
 
-	pi.on("agent_start", (_event, ctx) => {
+	pi.on("agent_start", async (_event, ctx) => {
 		lastCwd = ctx.cwd;
 		bootOnce(ctx.cwd);
+		await maybeForceVirtual(ctx);
 	});
 
 	pi.on("tool_execution_end", (event) => {
@@ -109,11 +147,20 @@ export default function (pi: ExtensionAPI) {
 			);
 			lastState = state;
 			liveToolErrorStreak = state.signals.toolErrorStreak;
+			decisionBuffer.push(record);
 			writeDecision(pi, lastCwd, record);
 			return route;
 		},
 	});
 
-	registerRouteCommand(pi, config, () => lastState);
+	pi.on("agent_end", (_event, ctx) => {
+		emitReceipt(ctx.cwd);
+	});
+
+	pi.on("session_shutdown", (_event, ctx) => {
+		emitReceipt(ctx.cwd);
+	});
+
+	registerRouteCommand(pi, config, () => lastState, () => engineId());
 	registerSubtaskTool(pi, config);
 }

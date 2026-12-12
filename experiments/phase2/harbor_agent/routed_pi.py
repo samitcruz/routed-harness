@@ -20,8 +20,29 @@ from harbor.models.agent.context import AgentContext
 
 _REMOTE_EXT_DIR = _REMOTE_PI_CONFIG_DIR / "extensions"
 
+# Host env vars forwarded into trial execs (extension runs inside the container).
+_FORWARD_ENV_KEYS = (
+    "GEMINI_API_KEY",
+    "ANTHROPIC_API_KEY",
+    "OPENAI_API_KEY",
+    "ROUTED_ENGINE",
+    "ROUTED_BEST",
+    "ROUTED_FORCE_VIRTUAL",
+)
+
 
 class RoutedPi(Pi):
+    def _forward_env(self, env: dict[str, str] | None) -> dict[str, str] | None:
+        merged = dict(env or {})
+        for key in _FORWARD_ENV_KEYS:
+            val = os.environ.get(key)
+            if val:
+                merged[key] = val
+        # Point models config at the uploaded package when present.
+        remote_models = (_REMOTE_EXT_DIR / "config" / "models.json").as_posix()
+        merged.setdefault("ROUTED_HARNESS_MODELS", remote_models)
+        return merged or env
+
     def _iter_host_paths(self) -> list[Path]:
         raw = os.environ.get("ROUTED_HARBOR_EXTENSIONS", "").strip()
         if not raw:
@@ -112,7 +133,11 @@ class RoutedPi(Pi):
                 if needle in command and all(p not in command for p in staged):
                     command = command.replace(needle, f"{needle}{ext_args}", 1)
             return await original_exec(
-                environment, command=command, env=env, cwd=cwd, timeout_sec=timeout_sec
+                environment,
+                command=command,
+                env=self._forward_env(env),
+                cwd=cwd,
+                timeout_sec=timeout_sec,
             )
 
         self.exec_as_agent = exec_as_agent  # type: ignore[method-assign]
